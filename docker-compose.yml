@@ -1,0 +1,21 @@
+services:
+  odoo-api:
+    build: .
+    container_name: odoo-api-webapp
+    ports:
+      - "3001:3001"
+    environment:
+      - ODOO_URL=https://fsulewitdata-project-nico-main-26460512.dev.odoo.com
+      - ODOO_DB=fsulewitdata-project-nico-main-26460512
+      - ODOO_USERNAME=nico
+      - ODOO_PASSWORD=nico
+      - PORT=3001
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
